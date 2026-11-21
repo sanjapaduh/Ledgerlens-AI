@@ -1,39 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="" />
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: initialize project structure and add README for DocusFlow AI">
+      <change beforePath="$PROJECT_DIR$/.idea/docuflow-ai.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/docuflow-ai.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="FastAPI main" />
+        <option value="FastAPI test_main" />
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7,
-  "fromUser": false
-}]]></component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sanjapaduh&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sanjapaduh/DocuFlowAI.git&quot;,
+    &quot;accountId&quot;: &quot;74e8e188-c50f-400d-969b-15aefe9228e7&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000187372762" />
+      <entry key="S10" value="1.0006926441656796" />
+      <entry key="S30" value="1.9181923036673494" />
+      <entry key="S60" value="6.716327440305395" />
+      <entry key="M2" value="16.008732256443295" />
+      <entry key="M5" value="30.86780220642637" />
+      <entry key="M10" value="45.0345024955506" />
+      <entry key="M15" value="55.5423051602376" />
+      <entry key="M30" value="74.21974212561443" />
+      <entry key="H1" value="89.10232965513639" />
+      <entry key="H2" value="99.00738002424771" />
+      <entry key="H4" value="112.04255308744806" />
+      <entry key="D1" value="214.54002535674087" />
+      <entry key="W1" value="274.25507480379935" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="7.9E-323" />
+      <entry key="M2" value="1.4715649771939041E-161" />
+      <entry key="M5" value="8.874886571690456E-65" />
+      <entry key="M10" value="1.6281544470241713E-32" />
+      <entry key="M15" value="9.26023381930419E-22" />
+      <entry key="M30" value="5.269417279750335E-11" />
+      <entry key="H1" value="1.257229150431969E-5" />
+      <entry key="H2" value="0.006141309011557071" />
+      <entry key="H4" value="0.1357342271620809" />
+      <entry key="D1" value="1.7908080353509142" />
+      <entry key="W1" value="2.7868329171885864" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.15283003471150855" />
+      <entry key="MS500" value="0.6868181167148112" />
+      <entry key="S2" value="0.9103542741636313" />
+      <entry key="S5" value="0.9631283855354734" />
+      <entry key="S10" value="0.9820832301848823" />
+      <entry key="S30" value="1.9117527142336976" />
+      <entry key="S60" value="6.712588713256665" />
+      <entry key="M2" value="16.00637251774056" />
+      <entry key="M5" value="30.866544832064385" />
+      <entry key="M10" value="45.03365524183691" />
+      <entry key="M15" value="55.5415928998687" />
+      <entry key="M30" value="74.2192315386114" />
+      <entry key="H1" value="89.1020190363139" />
+      <entry key="H2" value="99.01333611215983" />
+      <entry key="H4" value="112.17817892332471" />
+      <entry key="D1" value="216.33079473767435" />
+      <entry key="W1" value="277.04190048764735" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3MLLAmCzUx301CNWotNeIGGpeha" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Docker.docker-compose.yml.minio: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Oleksandr/PycharmProjects/DocuFlow AI/src/docuflow/api&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
-}]]></component>
-  <component name="RunManager">
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\api" />
+      <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow" />
+      <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\infrastructure" />
+      <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\domain" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Docker.docker-compose.yml.minio: Compose Deployment">
     <configuration name="DocuFlow AI" type="Python.FastAPI">
       <option name="file" value="$PROJECT_DIR$/main.py" />
-      <module name="DocuFlow AI" />
+      <module name="docuflow-ai" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -48,6 +155,39 @@
       <option name="launchJavascriptDebuger" value="false" />
       <method v="2" />
     </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yml.minio: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="minio" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Docker.docker-compose.yml.minio: Compose Deployment" />
+        <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -64,11 +204,54 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795124760205</updated>
-      <workItem from="1795124761266" duration="1000" />
+      <workItem from="1795124761266" duration="6764000" />
+      <workItem from="1795288050525" duration="1017000" />
     </task>
+    <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
+      <option name="closed" value="true" />
+      <created>1795124809389</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1795124809389</updated>
+    </task>
+    <task id="LOCAL-00002" summary="feat: scaffold clean architecture project layout">
+      <option name="closed" value="true" />
+      <created>1795126574668</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1795126574668</updated>
+    </task>
+    <task id="LOCAL-00003" summary="feat: initialize project structure and add README for DocusFlow AI">
+      <option name="closed" value="true" />
+      <created>1795188432922</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795188432922</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="initialize FastAPI project structure with basic endpoints and configuration files" />
+    <MESSAGE value="feat: scaffold clean architecture project layout" />
+    <MESSAGE value="feat: initialize project structure and add README for DocusFlow AI" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: initialize project structure and add README for DocusFlow AI" />
   </component>
 </project>

@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/DocuFlow AI.iml" filepath="$PROJECT_DIR$/.idea/DocuFlow AI.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/docuflow-ai.iml" filepath="$PROJECT_DIR$/.idea/docuflow-ai.iml" />
     </modules>
   </component>
 </project>
