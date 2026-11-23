@@ -4,15 +4,24 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: initialize project structure and add README for DocusFlow AI">
-      <change beforePath="$PROJECT_DIR$/.idea/docuflow-ai.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/docuflow-ai.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add Docker Compose configuration for database, Redis, and MinIO services">
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.mdсссс" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/Oleksandr/PycharmProjects/DocuFlow AI" value="3MWbzM1CeQe6CEf6Mx819h2icOn" />
+    </persistenceIdMap>
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -40,61 +49,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000187372762" />
-      <entry key="S10" value="1.0006926441656796" />
-      <entry key="S30" value="1.9181923036673494" />
-      <entry key="S60" value="6.716327440305395" />
-      <entry key="M2" value="16.008732256443295" />
-      <entry key="M5" value="30.86780220642637" />
-      <entry key="M10" value="45.0345024955506" />
-      <entry key="M15" value="55.5423051602376" />
-      <entry key="M30" value="74.21974212561443" />
-      <entry key="H1" value="89.10232965513639" />
-      <entry key="H2" value="99.00738002424771" />
-      <entry key="H4" value="112.04255308744806" />
-      <entry key="D1" value="214.54002535674087" />
-      <entry key="W1" value="274.25507480379935" />
+      <entry key="MS100" value="1.000000001317089" />
+      <entry key="MS500" value="1.016892435037013" />
+      <entry key="S2" value="1.4745770429969718" />
+      <entry key="S5" value="2.199128238302663" />
+      <entry key="S10" value="2.8826920175363924" />
+      <entry key="S30" value="4.64399455041047" />
+      <entry key="S60" value="6.639554925727121" />
+      <entry key="M2" value="10.399533641163863" />
+      <entry key="M5" value="20.74653747855214" />
+      <entry key="M10" value="40.557393965833775" />
+      <entry key="M15" value="63.207902806309555" />
+      <entry key="M30" value="120.45202234697382" />
+      <entry key="H1" value="183.32923204466547" />
+      <entry key="H2" value="233.0833106674237" />
+      <entry key="H4" value="271.2108082331838" />
+      <entry key="D1" value="398.0051725050073" />
+      <entry key="W1" value="464.7915014740265" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="7.9E-323" />
-      <entry key="M2" value="1.4715649771939041E-161" />
-      <entry key="M5" value="8.874886571690456E-65" />
-      <entry key="M10" value="1.6281544470241713E-32" />
-      <entry key="M15" value="9.26023381930419E-22" />
-      <entry key="M30" value="5.269417279750335E-11" />
-      <entry key="H1" value="1.257229150431969E-5" />
-      <entry key="H2" value="0.006141309011557071" />
-      <entry key="H4" value="0.1357342271620809" />
-      <entry key="D1" value="1.7908080353509142" />
-      <entry key="W1" value="2.7868329171885864" />
+      <entry key="S2" value="7.655563243283309E-132" />
+      <entry key="S5" value="3.5775924012371043E-53" />
+      <entry key="S10" value="5.9812978535073024E-27" />
+      <entry key="S30" value="1.815230624692988E-9" />
+      <entry key="S60" value="4.2605523405926886E-5" />
+      <entry key="M2" value="0.0065272906635086315" />
+      <entry key="M5" value="0.1336266808128212" />
+      <entry key="M10" value="0.3655498335560024" />
+      <entry key="M15" value="0.5112473387359261" />
+      <entry key="M30" value="0.715015621337275" />
+      <entry key="H1" value="0.845592505376826" />
+      <entry key="H2" value="0.9239875635190012" />
+      <entry key="H4" value="1.0742184587161867" />
+      <entry key="D1" value="2.735758399537614" />
+      <entry key="W1" value="3.7750199542682097" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.15283003471150855" />
-      <entry key="MS500" value="0.6868181167148112" />
-      <entry key="S2" value="0.9103542741636313" />
-      <entry key="S5" value="0.9631283855354734" />
-      <entry key="S10" value="0.9820832301848823" />
-      <entry key="S30" value="1.9117527142336976" />
-      <entry key="S60" value="6.712588713256665" />
-      <entry key="M2" value="16.00637251774056" />
-      <entry key="M5" value="30.866544832064385" />
-      <entry key="M10" value="45.03365524183691" />
-      <entry key="M15" value="55.5415928998687" />
-      <entry key="M30" value="74.2192315386114" />
-      <entry key="H1" value="89.1020190363139" />
-      <entry key="H2" value="99.01333611215983" />
-      <entry key="H4" value="112.17817892332471" />
-      <entry key="D1" value="216.33079473767435" />
-      <entry key="W1" value="277.04190048764735" />
+      <entry key="MS100" value="0.8467453125583136" />
+      <entry key="MS500" value="0.9787214230477935" />
+      <entry key="S2" value="1.3733018132056083" />
+      <entry key="S5" value="2.0436809822375612" />
+      <entry key="S10" value="2.7392173705917626" />
+      <entry key="S30" value="4.540917232422878" />
+      <entry key="S60" value="6.5605243527303365" />
+      <entry key="M2" value="10.341862324883326" />
+      <entry key="M5" value="20.831266179769788" />
+      <entry key="M10" value="40.88826695598001" />
+      <entry key="M15" value="63.69254156195265" />
+      <entry key="M30" value="121.15141643268451" />
+      <entry key="H1" value="184.16624237319107" />
+      <entry key="H2" value="234.00277051293608" />
+      <entry key="H4" value="272.2826881092321" />
+      <entry key="D1" value="400.7405117512595" />
+      <entry key="W1" value="468.56645954016614" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -105,30 +114,51 @@
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="1" id="Add" />
   </component>
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="ensemble" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Docker.docker-compose.yml.minio: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Oleksandr/PycharmProjects/DocuFlow AI/src/docuflow/api&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Docker.docker-compose.yml.minio: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/Oleksandr/PycharmProjects/DocuFlow AI/src/docuflow/api",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\api" />
@@ -205,7 +235,8 @@
       <option name="presentableId" value="Default" />
       <updated>1795124760205</updated>
       <workItem from="1795124761266" duration="6764000" />
-      <workItem from="1795288050525" duration="1017000" />
+      <workItem from="1795288050525" duration="3079000" />
+      <workItem from="1795468186122" duration="2369000" />
     </task>
     <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
       <option name="closed" value="true" />
@@ -231,7 +262,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795188432922</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="feat: add Docker Compose configuration for database, Redis, and MinIO services">
+      <option name="closed" value="true" />
+      <created>1795289328364</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1795289328364</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -252,6 +291,7 @@
     <MESSAGE value="initialize FastAPI project structure with basic endpoints and configuration files" />
     <MESSAGE value="feat: scaffold clean architecture project layout" />
     <MESSAGE value="feat: initialize project structure and add README for DocusFlow AI" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: initialize project structure and add README for DocusFlow AI" />
+    <MESSAGE value="feat: add Docker Compose configuration for database, Redis, and MinIO services" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add Docker Compose configuration for database, Redis, and MinIO services" />
   </component>
 </project>
