@@ -4,14 +4,14 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add Docker Compose configuration for database, Redis, and MinIO services">
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add environment configuration and health check endpoint">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.mdсссс" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/alembic/env.py" beforeDir="false" afterPath="$PROJECT_DIR$/alembic/env.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/api/v1/health.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/api/v1/health.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/infrastructure/database/db.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/db.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/infrastructure/database/health.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/infrastructure/database/health.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,61 +49,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000001317089" />
-      <entry key="MS500" value="1.016892435037013" />
-      <entry key="S2" value="1.4745770429969718" />
-      <entry key="S5" value="2.199128238302663" />
-      <entry key="S10" value="2.8826920175363924" />
-      <entry key="S30" value="4.64399455041047" />
-      <entry key="S60" value="6.639554925727121" />
-      <entry key="M2" value="10.399533641163863" />
-      <entry key="M5" value="20.74653747855214" />
-      <entry key="M10" value="40.557393965833775" />
-      <entry key="M15" value="63.207902806309555" />
-      <entry key="M30" value="120.45202234697382" />
-      <entry key="H1" value="183.32923204466547" />
-      <entry key="H2" value="233.0833106674237" />
-      <entry key="H4" value="271.2108082331838" />
-      <entry key="D1" value="398.0051725050073" />
-      <entry key="W1" value="464.7915014740265" />
+      <entry key="MS100" value="1.0000241101474567" />
+      <entry key="MS500" value="1.119263781834766" />
+      <entry key="S2" value="1.6876361703885996" />
+      <entry key="S5" value="2.4056261121624445" />
+      <entry key="S10" value="2.99008798180539" />
+      <entry key="S30" value="3.5986855184098197" />
+      <entry key="S60" value="3.797670236784355" />
+      <entry key="M2" value="4.142846821081493" />
+      <entry key="M5" value="5.957718388516898" />
+      <entry key="M10" value="7.979438626164755" />
+      <entry key="M15" value="9.02703687881862" />
+      <entry key="M30" value="10.679722381546863" />
+      <entry key="H1" value="19.439647868556182" />
+      <entry key="H2" value="55.428624944716844" />
+      <entry key="H4" value="122.10593144609645" />
+      <entry key="D1" value="448.10099763051403" />
+      <entry key="W1" value="681.8524347693542" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.655563243283309E-132" />
-      <entry key="S5" value="3.5775924012371043E-53" />
-      <entry key="S10" value="5.9812978535073024E-27" />
-      <entry key="S30" value="1.815230624692988E-9" />
-      <entry key="S60" value="4.2605523405926886E-5" />
-      <entry key="M2" value="0.0065272906635086315" />
-      <entry key="M5" value="0.1336266808128212" />
-      <entry key="M10" value="0.3655498335560024" />
-      <entry key="M15" value="0.5112473387359261" />
-      <entry key="M30" value="0.715015621337275" />
-      <entry key="H1" value="0.845592505376826" />
-      <entry key="H2" value="0.9239875635190012" />
-      <entry key="H4" value="1.0742184587161867" />
-      <entry key="D1" value="2.735758399537614" />
-      <entry key="W1" value="3.7750199542682097" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="3.775953443001269E-141" />
+      <entry key="S60" value="6.42730914024467E-71" />
+      <entry key="M2" value="1.1203982945994228E-35" />
+      <entry key="M5" value="2.4015744091572108E-14" />
+      <entry key="M10" value="3.559895744177767E-7" />
+      <entry key="M15" value="9.327292292023798E-5" />
+      <entry key="M30" value="0.027196591915292872" />
+      <entry key="H1" value="0.501392541475654" />
+      <entry key="H2" value="2.217419886035364" />
+      <entry key="H4" value="4.792509565032866" />
+      <entry key="D1" value="11.490145551290306" />
+      <entry key="W1" value="15.144310232289797" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8467453125583136" />
-      <entry key="MS500" value="0.9787214230477935" />
-      <entry key="S2" value="1.3733018132056083" />
-      <entry key="S5" value="2.0436809822375612" />
-      <entry key="S10" value="2.7392173705917626" />
-      <entry key="S30" value="4.540917232422878" />
-      <entry key="S60" value="6.5605243527303365" />
-      <entry key="M2" value="10.341862324883326" />
-      <entry key="M5" value="20.831266179769788" />
-      <entry key="M10" value="40.88826695598001" />
-      <entry key="M15" value="63.69254156195265" />
-      <entry key="M30" value="121.15141643268451" />
-      <entry key="H1" value="184.16624237319107" />
-      <entry key="H2" value="234.00277051293608" />
-      <entry key="H4" value="272.2826881092321" />
-      <entry key="D1" value="400.7405117512595" />
-      <entry key="W1" value="468.56645954016614" />
+      <entry key="MS100" value="5.044257984001952E-5" />
+      <entry key="MS500" value="0.19333089993821262" />
+      <entry key="S2" value="1.1610799312778055" />
+      <entry key="S5" value="2.0800686805253945" />
+      <entry key="S10" value="2.7814337928272823" />
+      <entry key="S30" value="3.5131644737351766" />
+      <entry key="S60" value="3.752393247626364" />
+      <entry key="M2" value="4.119520913745193" />
+      <entry key="M5" value="5.948186046159469" />
+      <entry key="M10" value="7.974625099291507" />
+      <entry key="M15" value="9.023907511469831" />
+      <entry key="M30" value="10.705221628792332" />
+      <entry key="H1" value="19.93931651363074" />
+      <entry key="H2" value="57.64337485328711" />
+      <entry key="H4" value="126.89560500975442" />
+      <entry key="D1" value="459.5899575738884" />
+      <entry key="W1" value="696.9965299873179" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -140,6 +140,7 @@
   "keyToString": {
     "Docker.docker-compose.yml.minio: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
+    "FastAPI.DocuFlow AI.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -166,15 +167,20 @@
       <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\infrastructure" />
       <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\domain" />
     </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\core" />
+    </key>
   </component>
-  <component name="RunManager" selected="Docker.docker-compose.yml.minio: Compose Deployment">
+  <component name="RunManager" selected="FastAPI.DocuFlow AI">
     <configuration name="DocuFlow AI" type="Python.FastAPI">
+      <option name="additionalOptions" value="--reload --app-dir src" />
       <option name="file" value="$PROJECT_DIR$/main.py" />
       <module name="docuflow-ai" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
+      <option name="SDK_HOME" value="$PROJECT_DIR$/.venv/Scripts/python.exe" />
+      <option name="SDK_NAME" value="~\PycharmProjects\DocuFlow AI\.venv" />
       <option name="WORKING_DIRECTORY" value="" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -236,7 +242,7 @@
       <updated>1795124760205</updated>
       <workItem from="1795124761266" duration="6764000" />
       <workItem from="1795288050525" duration="3079000" />
-      <workItem from="1795468186122" duration="2369000" />
+      <workItem from="1795468186122" duration="11165000" />
     </task>
     <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
       <option name="closed" value="true" />
@@ -270,7 +276,31 @@
       <option name="project" value="LOCAL" />
       <updated>1795289328364</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="feat: add configuration files and initial implementation for health check endpoints">
+      <option name="closed" value="true" />
+      <created>1795470741155</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795470741155</updated>
+    </task>
+    <task id="LOCAL-00006" summary="feat: add Alembic configuration files for database migrations">
+      <option name="closed" value="true" />
+      <created>1795523057874</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795523057874</updated>
+    </task>
+    <task id="LOCAL-00007" summary="feat: add environment configuration and health check endpoint">
+      <option name="closed" value="true" />
+      <created>1795527564927</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1795527564927</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -292,6 +322,9 @@
     <MESSAGE value="feat: scaffold clean architecture project layout" />
     <MESSAGE value="feat: initialize project structure and add README for DocusFlow AI" />
     <MESSAGE value="feat: add Docker Compose configuration for database, Redis, and MinIO services" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add Docker Compose configuration for database, Redis, and MinIO services" />
+    <MESSAGE value="feat: add configuration files and initial implementation for health check endpoints" />
+    <MESSAGE value="feat: add Alembic configuration files for database migrations" />
+    <MESSAGE value="feat: add environment configuration and health check endpoint" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add environment configuration and health check endpoint" />
   </component>
 </project>

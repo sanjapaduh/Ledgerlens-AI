@@ -1,10 +1,8 @@
-from cgitb import text
-from typing import Annotated
-
 from fastapi import APIRouter, Depends
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from docuflow.infrastructure.database.db import get_session
+from docuflow.core.db import get_session
 
 router = APIRouter(
     tags=["health"],
