@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint.">
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add user, organization, and membership models with relationships">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/infrastructure/database/health.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/infrastructure/database/health.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/domain/models/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,60 +48,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000068472292678" />
-      <entry key="S5" value="1.0130147622232477" />
-      <entry key="S10" value="1.1627805373252273" />
-      <entry key="S30" value="2.488755606266315" />
-      <entry key="S60" value="5.162170877505955" />
-      <entry key="M2" value="8.70465373135421" />
-      <entry key="M5" value="12.432996196393683" />
-      <entry key="M10" value="14.085629337595963" />
-      <entry key="M15" value="14.692700110786912" />
-      <entry key="M30" value="15.330299246139118" />
-      <entry key="H1" value="15.661139992926987" />
-      <entry key="H2" value="15.958015562690782" />
-      <entry key="H4" value="21.7946172631505" />
-      <entry key="D1" value="286.2680946530708" />
-      <entry key="W1" value="650.3421133689453" />
+      <entry key="MS500" value="1.0000000022111204" />
+      <entry key="S2" value="1.0116718438602352" />
+      <entry key="S5" value="1.2848352990808736" />
+      <entry key="S10" value="1.9610912911192353" />
+      <entry key="S30" value="4.617648770110135" />
+      <entry key="S60" value="7.34492126146094" />
+      <entry key="M2" value="10.659096068784416" />
+      <entry key="M5" value="23.721024884635774" />
+      <entry key="M10" value="52.51591934259991" />
+      <entry key="M15" value="77.70222122161628" />
+      <entry key="M30" value="128.0836197958567" />
+      <entry key="H1" value="180.693668870685" />
+      <entry key="H2" value="230.26522351793542" />
+      <entry key="H4" value="272.1013000829635" />
+      <entry key="D1" value="558.6694228006139" />
+      <entry key="W1" value="948.0737937661887" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="9.2787927649532E-194" />
-      <entry key="M5" value="1.4052178620617492E-77" />
-      <entry key="M10" value="8.611148654642863E-39" />
-      <entry key="M15" value="7.801380457243489E-26" />
-      <entry key="M30" value="7.865429097151561E-13" />
-      <entry key="H1" value="2.696384594257942E-6" />
-      <entry key="H2" value="0.0051422113420774174" />
-      <entry key="H4" value="0.23078840211853222" />
-      <entry key="D1" value="6.930544591424325" />
-      <entry key="W1" value="14.089125739112644" />
+      <entry key="MS100" value="1.574864358699822E-122" />
+      <entry key="MS500" value="4.359619946024324E-25" />
+      <entry key="S2" value="8.132164450586085E-7" />
+      <entry key="S5" value="0.0038745407673520024" />
+      <entry key="S10" value="0.07504334977589396" />
+      <entry key="S30" value="0.6365608408731177" />
+      <entry key="S60" value="1.1218303957978697" />
+      <entry key="M2" value="1.5526755880801173" />
+      <entry key="M5" value="2.433464790076615" />
+      <entry key="M10" value="3.743981434261536" />
+      <entry key="M15" value="4.9595041200078995" />
+      <entry key="M30" value="7.7036782383076225" />
+      <entry key="H1" value="10.42431999301609" />
+      <entry key="H2" value="12.41009641025947" />
+      <entry key="H4" value="13.74603155752836" />
+      <entry key="D1" value="21.04844313419553" />
+      <entry key="W1" value="28.860823168320028" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.008431470597690834" />
-      <entry key="MS500" value="0.3847518050402156" />
-      <entry key="S2" value="0.7875868617711177" />
-      <entry key="S5" value="0.9212372715606372" />
-      <entry key="S10" value="1.1118770897955392" />
-      <entry key="S30" value="2.4651507285869814" />
-      <entry key="S60" value="5.148075431068588" />
-      <entry key="M2" value="8.69672891439574" />
-      <entry key="M5" value="12.429549998414268" />
-      <entry key="M10" value="14.083852757297718" />
-      <entry key="M15" value="14.691503194373063" />
-      <entry key="M30" value="15.329694351392208" />
-      <entry key="H1" value="15.660838590270721" />
-      <entry key="H2" value="15.962999122600463" />
-      <entry key="H4" value="22.025192760483264" />
-      <entry key="D1" value="293.1979113810334" />
-      <entry key="W1" value="664.4310372550115" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709176925486" />
+      <entry key="S2" value="1.00681550494188" />
+      <entry key="S5" value="1.251225479481247" />
+      <entry key="S10" value="1.9321981430130128" />
+      <entry key="S30" value="5.0779654333025945" />
+      <entry key="S60" value="8.316327886897785" />
+      <entry key="M2" value="12.108534893576934" />
+      <entry key="M5" value="26.08756741436207" />
+      <entry key="M10" value="56.20021971991059" />
+      <entry key="M15" value="82.60437532215158" />
+      <entry key="M30" value="135.73880998689992" />
+      <entry key="H1" value="191.08398503815465" />
+      <entry key="H2" value="242.6547267202641" />
+      <entry key="H4" value="285.83584968065793" />
+      <entry key="D1" value="579.7151383407607" />
+      <entry key="W1" value="976.9341180433495" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -237,7 +240,7 @@
       <updated>1795124760205</updated>
       <workItem from="1795124761266" duration="6764000" />
       <workItem from="1795288050525" duration="3079000" />
-      <workItem from="1795468186122" duration="13109000" />
+      <workItem from="1795468186122" duration="20251000" />
     </task>
     <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
       <option name="closed" value="true" />
@@ -303,7 +306,23 @@
       <option name="project" value="LOCAL" />
       <updated>1795542030902</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="feat: update health check endpoints and add Pydantic support&#10;&#10;Enhance health check endpoints with type hints and integrate Pydantic for improved data validation. Update project dependencies to include Pydantic and adjust configuration for mypy.">
+      <option name="closed" value="true" />
+      <created>1795604949043</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1795604949043</updated>
+    </task>
+    <task id="LOCAL-00010" summary="feat: add user, organization, and membership models with relationships">
+      <option name="closed" value="true" />
+      <created>1795616671775</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1795616671775</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -330,6 +349,8 @@
     <MESSAGE value="feat: add environment configuration and health check endpoint" />
     <MESSAGE value="feat: update database configuration and add health check endpoints" />
     <MESSAGE value="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint." />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint." />
+    <MESSAGE value="feat: update health check endpoints and add Pydantic support&#10;&#10;Enhance health check endpoints with type hints and integrate Pydantic for improved data validation. Update project dependencies to include Pydantic and adjust configuration for mypy." />
+    <MESSAGE value="feat: add user, organization, and membership models with relationships" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add user, organization, and membership models with relationships" />
   </component>
 </project>

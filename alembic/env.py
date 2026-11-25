@@ -10,6 +10,7 @@ from alembic import context
 # --- ДОБАВЛЕНО ---
 from docuflow.core.config import get_settings
 from docuflow.core.db import Base
+from docuflow.domain import models
 # -----------------
 
 config = context.config

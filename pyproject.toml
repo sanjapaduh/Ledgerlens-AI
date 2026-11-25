@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
-    "pydantic>=2.9.0",
+    "pydantic[email]>=2.9.0",
     "pydantic-settings>=2.6.0",
     "sqlalchemy[asyncio]>=2.0.36",
     "asyncpg>=0.30.0",
@@ -20,6 +20,7 @@ dependencies = [
     "pwdlib[argon2]>=0.2.1",
     "python-multipart>=0.0.17",
     "structlog>=24.4.0",
+    "bcrypt>=5.0.0",
 ]
 
 [dependency-groups]
