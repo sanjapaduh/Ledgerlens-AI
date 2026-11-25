@@ -4,13 +4,8 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add environment configuration and health check endpoint">
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/alembic/env.py" beforeDir="false" afterPath="$PROJECT_DIR$/alembic/env.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/api/v1/health.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/api/v1/health.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/infrastructure/database/db.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/db.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/docuflow/infrastructure/database/health.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/infrastructure/database/health.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -49,23 +44,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000241101474567" />
-      <entry key="MS500" value="1.119263781834766" />
-      <entry key="S2" value="1.6876361703885996" />
-      <entry key="S5" value="2.4056261121624445" />
-      <entry key="S10" value="2.99008798180539" />
-      <entry key="S30" value="3.5986855184098197" />
-      <entry key="S60" value="3.797670236784355" />
-      <entry key="M2" value="4.142846821081493" />
-      <entry key="M5" value="5.957718388516898" />
-      <entry key="M10" value="7.979438626164755" />
-      <entry key="M15" value="9.02703687881862" />
-      <entry key="M30" value="10.679722381546863" />
-      <entry key="H1" value="19.439647868556182" />
-      <entry key="H2" value="55.428624944716844" />
-      <entry key="H4" value="122.10593144609645" />
-      <entry key="D1" value="448.10099763051403" />
-      <entry key="W1" value="681.8524347693542" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000068472292678" />
+      <entry key="S5" value="1.0130147622232477" />
+      <entry key="S10" value="1.1627805373252273" />
+      <entry key="S30" value="2.488755606266315" />
+      <entry key="S60" value="5.162170877505955" />
+      <entry key="M2" value="8.70465373135421" />
+      <entry key="M5" value="12.432996196393683" />
+      <entry key="M10" value="14.085629337595963" />
+      <entry key="M15" value="14.692700110786912" />
+      <entry key="M30" value="15.330299246139118" />
+      <entry key="H1" value="15.661139992926987" />
+      <entry key="H2" value="15.958015562690782" />
+      <entry key="H4" value="21.7946172631505" />
+      <entry key="D1" value="286.2680946530708" />
+      <entry key="W1" value="650.3421133689453" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -73,37 +68,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.775953443001269E-141" />
-      <entry key="S60" value="6.42730914024467E-71" />
-      <entry key="M2" value="1.1203982945994228E-35" />
-      <entry key="M5" value="2.4015744091572108E-14" />
-      <entry key="M10" value="3.559895744177767E-7" />
-      <entry key="M15" value="9.327292292023798E-5" />
-      <entry key="M30" value="0.027196591915292872" />
-      <entry key="H1" value="0.501392541475654" />
-      <entry key="H2" value="2.217419886035364" />
-      <entry key="H4" value="4.792509565032866" />
-      <entry key="D1" value="11.490145551290306" />
-      <entry key="W1" value="15.144310232289797" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="9.2787927649532E-194" />
+      <entry key="M5" value="1.4052178620617492E-77" />
+      <entry key="M10" value="8.611148654642863E-39" />
+      <entry key="M15" value="7.801380457243489E-26" />
+      <entry key="M30" value="7.865429097151561E-13" />
+      <entry key="H1" value="2.696384594257942E-6" />
+      <entry key="H2" value="0.0051422113420774174" />
+      <entry key="H4" value="0.23078840211853222" />
+      <entry key="D1" value="6.930544591424325" />
+      <entry key="W1" value="14.089125739112644" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.044257984001952E-5" />
-      <entry key="MS500" value="0.19333089993821262" />
-      <entry key="S2" value="1.1610799312778055" />
-      <entry key="S5" value="2.0800686805253945" />
-      <entry key="S10" value="2.7814337928272823" />
-      <entry key="S30" value="3.5131644737351766" />
-      <entry key="S60" value="3.752393247626364" />
-      <entry key="M2" value="4.119520913745193" />
-      <entry key="M5" value="5.948186046159469" />
-      <entry key="M10" value="7.974625099291507" />
-      <entry key="M15" value="9.023907511469831" />
-      <entry key="M30" value="10.705221628792332" />
-      <entry key="H1" value="19.93931651363074" />
-      <entry key="H2" value="57.64337485328711" />
-      <entry key="H4" value="126.89560500975442" />
-      <entry key="D1" value="459.5899575738884" />
-      <entry key="W1" value="696.9965299873179" />
+      <entry key="MS100" value="0.008431470597690834" />
+      <entry key="MS500" value="0.3847518050402156" />
+      <entry key="S2" value="0.7875868617711177" />
+      <entry key="S5" value="0.9212372715606372" />
+      <entry key="S10" value="1.1118770897955392" />
+      <entry key="S30" value="2.4651507285869814" />
+      <entry key="S60" value="5.148075431068588" />
+      <entry key="M2" value="8.69672891439574" />
+      <entry key="M5" value="12.429549998414268" />
+      <entry key="M10" value="14.083852757297718" />
+      <entry key="M15" value="14.691503194373063" />
+      <entry key="M30" value="15.329694351392208" />
+      <entry key="H1" value="15.660838590270721" />
+      <entry key="H2" value="15.962999122600463" />
+      <entry key="H4" value="22.025192760483264" />
+      <entry key="D1" value="293.1979113810334" />
+      <entry key="W1" value="664.4310372550115" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -242,7 +237,7 @@
       <updated>1795124760205</updated>
       <workItem from="1795124761266" duration="6764000" />
       <workItem from="1795288050525" duration="3079000" />
-      <workItem from="1795468186122" duration="11165000" />
+      <workItem from="1795468186122" duration="13109000" />
     </task>
     <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
       <option name="closed" value="true" />
@@ -300,7 +295,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795527564927</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint.">
+      <option name="closed" value="true" />
+      <created>1795542030902</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795542030902</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -325,6 +328,8 @@
     <MESSAGE value="feat: add configuration files and initial implementation for health check endpoints" />
     <MESSAGE value="feat: add Alembic configuration files for database migrations" />
     <MESSAGE value="feat: add environment configuration and health check endpoint" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add environment configuration and health check endpoint" />
+    <MESSAGE value="feat: update database configuration and add health check endpoints" />
+    <MESSAGE value="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint." />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint." />
   </component>
 </project>

@@ -1,0 +1,61 @@
+import uuid
+from datetime import datetime
+
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from docuflow.core.db import Base
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    #index=True creates an index on the email column for faster lookups
+    # and build B-tree index for the email column
+
+    hashed_password: Mapped[str] = mapped_column(String(255))
+    is_active: Mapped[bool] = mapped_column(default=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    memberships: Mapped[list["Memberships"]] = relationship(back_populates="user")
+    #one to many relationship with Memberships
+    #back_populates="user" allows us to access the user from a membership object
+    # returns a list of Memberships objects associated with the user
+
+class Organization(Base):
+    __tablename__ = "organizations"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    name: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )#created_at column is automatically set to the current timestamp when a new organization is created
+
+
+class Memberships(Base):
+    #--- Table to many to many relationship between users and organizations ---
+
+    __tablename__ = "memberships"
+    __table_args__ = (# --- Add unique constraint to prevent duplicate organizations for the same user
+        UniqueConstraint("user_id", "organization_id")
+        ,)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE")
+        , index=True)
+    #ondelete="CASCADE" ensures that when a user is deleted, all their memberships are also deleted
+
+    organization_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("organizations.id", ondelete="CASCADE")
+        , index=True)
+    role: Mapped[str] = mapped_column(String(20), default="admin")
+    #admin role for development purposes, can be changed to user or other roles as needed
+
+    user: Mapped["User"] = relationship(back_populates="memberships")
+    organization: Mapped["Organization"] = relationship(back_populates="memberships")
+
