@@ -30,6 +30,7 @@ dev = [
     "ruff>=0.7.0",
     "mypy>=1.13.0",
     "asyncio>=4.0.0",
+    "pydantic>=2.14.4",
 ]
 
 [build-system]
@@ -47,7 +48,9 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
 
+
 [tool.mypy]
+plugins = ["pydantic.mypy"]
 python_version = "3.13"
 strict = true
 mypy_path = "src"
@@ -63,4 +66,4 @@ testpaths = ["tests"]
 
 [tool.alembic]
 script_location = "alembic"
-repend_sys_path = [".", "src"]
+prepend_sys_path = [".", "src"]
