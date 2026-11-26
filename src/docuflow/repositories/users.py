@@ -18,9 +18,10 @@ class UserRepository:
        return await self.session.get(User, user_id)
         #self.session.get(User, user_id) retrieves a User object by its primary key (user_id).
 
-    async def add(self, user: User) -> None:
+    async def add(self, user: User) -> User | None:
          self.session.add(user)
-         return await self.session.flush()
+         await self.session.flush()
+         return user
          # The flush() method sends the pending changes to the database but does not commit the transaction.
          # This is useful when you want to separate repository and service layers.
 

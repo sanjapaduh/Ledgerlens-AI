@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add user, organization, and membership models with relationships">
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add user repository and domain error classes for user management">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/domain/models/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/core/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/security.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/repositories/users.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/repositories/users.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,60 +46,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000022111204" />
-      <entry key="S2" value="1.0116718438602352" />
-      <entry key="S5" value="1.2848352990808736" />
-      <entry key="S10" value="1.9610912911192353" />
-      <entry key="S30" value="4.617648770110135" />
-      <entry key="S60" value="7.34492126146094" />
-      <entry key="M2" value="10.659096068784416" />
-      <entry key="M5" value="23.721024884635774" />
-      <entry key="M10" value="52.51591934259991" />
-      <entry key="M15" value="77.70222122161628" />
-      <entry key="M30" value="128.0836197958567" />
-      <entry key="H1" value="180.693668870685" />
-      <entry key="H2" value="230.26522351793542" />
-      <entry key="H4" value="272.1013000829635" />
-      <entry key="D1" value="558.6694228006139" />
-      <entry key="W1" value="948.0737937661887" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000056" />
+      <entry key="S10" value="1.0000000780246512" />
+      <entry key="S30" value="1.0058122179640847" />
+      <entry key="S60" value="1.104986518715984" />
+      <entry key="M2" value="1.4561695114878836" />
+      <entry key="M5" value="2.754561806884324" />
+      <entry key="M10" value="8.258684468647557" />
+      <entry key="M15" value="15.26248521517334" />
+      <entry key="M30" value="35.04862398712052" />
+      <entry key="H1" value="67.4453700698651" />
+      <entry key="H2" value="116.70155953904059" />
+      <entry key="H4" value="189.57210968933734" />
+      <entry key="D1" value="678.5797102695947" />
+      <entry key="W1" value="1299.110109593337" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.574864358699822E-122" />
-      <entry key="MS500" value="4.359619946024324E-25" />
-      <entry key="S2" value="8.132164450586085E-7" />
-      <entry key="S5" value="0.0038745407673520024" />
-      <entry key="S10" value="0.07504334977589396" />
-      <entry key="S30" value="0.6365608408731177" />
-      <entry key="S60" value="1.1218303957978697" />
-      <entry key="M2" value="1.5526755880801173" />
-      <entry key="M5" value="2.433464790076615" />
-      <entry key="M10" value="3.743981434261536" />
-      <entry key="M15" value="4.9595041200078995" />
-      <entry key="M30" value="7.7036782383076225" />
-      <entry key="H1" value="10.42431999301609" />
-      <entry key="H2" value="12.41009641025947" />
-      <entry key="H4" value="13.74603155752836" />
-      <entry key="D1" value="21.04844313419553" />
-      <entry key="W1" value="28.860823168320028" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.8453781146550034E-258" />
+      <entry key="S5" value="1.5225751659539187E-103" />
+      <entry key="S10" value="6.44449320884941E-52" />
+      <entry key="S30" value="2.1447214297913786E-17" />
+      <entry key="S60" value="1.046086738707889E-8" />
+      <entry key="M2" value="2.520402288433293E-4" />
+      <entry key="M5" value="0.11420320859275626" />
+      <entry key="M10" value="0.9036298365163135" />
+      <entry key="M15" value="1.865761061629905" />
+      <entry key="M30" value="4.272546801947726" />
+      <entry key="H1" value="7.6455345847649605" />
+      <entry key="H2" value="13.181891387721528" />
+      <entry key="H4" value="21.90923785740884" />
+      <entry key="D1" value="55.44844198948507" />
+      <entry key="W1" value="78.11499641872044" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460576467255959" />
-      <entry key="MS500" value="0.9889709176925486" />
-      <entry key="S2" value="1.00681550494188" />
-      <entry key="S5" value="1.251225479481247" />
-      <entry key="S10" value="1.9321981430130128" />
-      <entry key="S30" value="5.0779654333025945" />
-      <entry key="S60" value="8.316327886897785" />
-      <entry key="M2" value="12.108534893576934" />
-      <entry key="M5" value="26.08756741436207" />
-      <entry key="M10" value="56.20021971991059" />
-      <entry key="M15" value="82.60437532215158" />
-      <entry key="M30" value="135.73880998689992" />
-      <entry key="H1" value="191.08398503815465" />
-      <entry key="H2" value="242.6547267202641" />
-      <entry key="H4" value="285.83584968065793" />
-      <entry key="D1" value="579.7151383407607" />
-      <entry key="W1" value="976.9341180433495" />
+      <entry key="MS100" value="0.003472041723306915" />
+      <entry key="MS500" value="0.32219365762125385" />
+      <entry key="S2" value="0.753406298801007" />
+      <entry key="S5" value="0.8929182485225979" />
+      <entry key="S10" value="0.9449435859854278" />
+      <entry key="S30" value="0.9869228416227733" />
+      <entry key="S60" value="1.0939438501655436" />
+      <entry key="M2" value="1.4482131740347783" />
+      <entry key="M5" value="2.8618303841980497" />
+      <entry key="M10" value="9.151756881380399" />
+      <entry key="M15" value="17.115348766505512" />
+      <entry key="M30" value="39.30680702761569" />
+      <entry key="H1" value="75.07749966630844" />
+      <entry key="H2" value="129.87185390255047" />
+      <entry key="H4" value="211.4720499625549" />
+      <entry key="D1" value="734.0239767088824" />
+      <entry key="W1" value="1377.2242224749318" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -140,12 +138,15 @@
     "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
     "FastAPI.DocuFlow AI.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests for tests.test_security.test_access_token_roadtrip.executor": "Run",
+    "Python tests.Python tests for tests.test_security.test_bad_token_rejected.executor": "Run",
+    "Python tests.Python tests for tests.test_security.test_password_roadmap.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "dev",
     "last_opened_file_path": "C:/Users/Oleksandr/PycharmProjects/DocuFlow AI/src/docuflow/api",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -169,7 +170,7 @@
       <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\core" />
     </key>
   </component>
-  <component name="RunManager" selected="FastAPI.DocuFlow AI">
+  <component name="RunManager" selected="Python tests.Python tests for tests.test_security.test_bad_token_rejected">
     <configuration name="DocuFlow AI" type="Python.FastAPI">
       <option name="additionalOptions" value="--reload --app-dir src" />
       <option name="file" value="$PROJECT_DIR$/main.py" />
@@ -216,8 +217,65 @@
       </deployment>
       <method v="2" />
     </configuration>
+    <configuration name="Python tests for tests.test_security.test_access_token_roadtrip" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="docuflow-ai" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;tests.test_security.test_access_token_roadtrip&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests for tests.test_security.test_bad_token_rejected" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="docuflow-ai" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;tests.test_security.test_bad_token_rejected&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests for tests.test_security.test_password_roadmap" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="docuflow-ai" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;tests.test_security.test_password_roadmap&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python tests.Python tests for tests.test_security.test_bad_token_rejected" />
+        <item itemvalue="Python tests.Python tests for tests.test_security.test_access_token_roadtrip" />
+        <item itemvalue="Python tests.Python tests for tests.test_security.test_password_roadmap" />
         <item itemvalue="Docker.docker-compose.yml.minio: Compose Deployment" />
         <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
       </list>
@@ -240,7 +298,8 @@
       <updated>1795124760205</updated>
       <workItem from="1795124761266" duration="6764000" />
       <workItem from="1795288050525" duration="3079000" />
-      <workItem from="1795468186122" duration="20251000" />
+      <workItem from="1795468186122" duration="20932000" />
+      <workItem from="1795638292835" duration="14971000" />
     </task>
     <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
       <option name="closed" value="true" />
@@ -322,7 +381,39 @@
       <option name="project" value="LOCAL" />
       <updated>1795616671775</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="feat: add database migration for users, organizations, and memberships tables">
+      <option name="closed" value="true" />
+      <created>1795617038399</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1795617038399</updated>
+    </task>
+    <task id="LOCAL-00012" summary="feat: implement security module with password hashing and JWT token management">
+      <option name="closed" value="true" />
+      <created>1795639801874</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1795639801874</updated>
+    </task>
+    <task id="LOCAL-00013" summary="feat: add unit tests for security module functions including password hashing and JWT token management">
+      <option name="closed" value="true" />
+      <created>1795681742843</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1795681742843</updated>
+    </task>
+    <task id="LOCAL-00014" summary="feat: add user repository and domain error classes for user management">
+      <option name="closed" value="true" />
+      <created>1795696466990</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1795696466990</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -351,6 +442,14 @@
     <MESSAGE value="feat: configure async database and pgvector migrations&#10;&#10;Add Alembic support for async database migrations and enable the pgvector extension.&#10;Move database session setup to core, load settings from .env, and add a database health check endpoint." />
     <MESSAGE value="feat: update health check endpoints and add Pydantic support&#10;&#10;Enhance health check endpoints with type hints and integrate Pydantic for improved data validation. Update project dependencies to include Pydantic and adjust configuration for mypy." />
     <MESSAGE value="feat: add user, organization, and membership models with relationships" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add user, organization, and membership models with relationships" />
+    <MESSAGE value="feat: add database migration for users, organizations, and memberships tables" />
+    <MESSAGE value="feat: add database migration for users, d memberships tables" />
+    <MESSAGE value="feat: implement security module with password hashing and JWT token management" />
+    <MESSAGE value="feat: add unit tests for security module functions including password hashing and JWT token management" />
+    <MESSAGE value="feat: add user repository and domain error classes for user management" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add user repository and domain error classes for user management" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/DocuFlow_AI$.coverage" NAME=" Coverage Results" MODIFIED="1795681605585" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
