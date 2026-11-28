@@ -34,7 +34,7 @@ class Organization(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )#created_at column is automatically set to the current timestamp when a new organization is created
-
+    memberships: Mapped[list["Memberships"]] = relationship(back_populates="organization")
 
 class Memberships(Base):
     #--- Table to many to many relationship between users and organizations ---
