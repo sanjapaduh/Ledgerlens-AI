@@ -1,11 +1,11 @@
 import uuid
 
-from pydantic import EmailStr, BaseModel, ConfigDict
+from pydantic import EmailStr, BaseModel, ConfigDict, Field
 
 
 class RegistrationRequest(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8, description="Password must be at least 8 characters long")
 
 
 class UserOut(BaseModel):
