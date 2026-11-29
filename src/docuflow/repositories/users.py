@@ -1,3 +1,5 @@
+import uuid
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -9,12 +11,13 @@ class UserRepository:
         self.session = session
 
     async def get_user_by_email(self, email: str) -> User | None:
-        result = await self.session.execute(select(User).where(User.email == email))
+        stmt = (select(User).where(User.email == email))
+        result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
         # result.scalar_one_or_none() returns the first result or None if no results were found.
         # It raises an exception if multiple results are found.
 
-    async def get_user_by_id(self, user_id: str) -> User | None:
+    async def get_user_by_id(self, user_id: uuid.UUID) -> User | None:
        return await self.session.get(User, user_id)
         #self.session.get(User, user_id) retrieves a User object by its primary key (user_id).
 

@@ -4,10 +4,20 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add user repository and domain error classes for user management">
+    <list default="true" id="1ac54333-4ff5-4113-bbda-76f1ea836928" name="Changes" comment="feat: add authentication routes for user registration and login">
+      <change afterPath="$PROJECT_DIR$/src/docuflow/api/deps.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/docuflow/core/security.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/core/security.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/api/v1/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/api/v1/auth.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/api/v1/deps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/api/v1/health.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/api/v1/health.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/api/v1/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/api/v1/schemas.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/domain/exeptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/domain/exceptions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/domain/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/domain/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/docuflow/repositories/users.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/repositories/users.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/docuflow/services/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/docuflow/services/auth.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,69 +47,79 @@
     &quot;assignee&quot;: &quot;sanjapaduh&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/sanjapaduh/DocuFlowAI.git&quot;,
-    &quot;accountId&quot;: &quot;74e8e188-c50f-400d-969b-15aefe9228e7&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/sanjapaduh/DocuFlowAI.git",
+    "accountId": "74e8e188-c50f-400d-969b-15aefe9228e7"
+  },
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
+    },
+    "owner": "sanjapaduh",
+    "repository": "DocuFlowAI"
   }
-}</component>
+}]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000000056" />
-      <entry key="S10" value="1.0000000780246512" />
-      <entry key="S30" value="1.0058122179640847" />
-      <entry key="S60" value="1.104986518715984" />
-      <entry key="M2" value="1.4561695114878836" />
-      <entry key="M5" value="2.754561806884324" />
-      <entry key="M10" value="8.258684468647557" />
-      <entry key="M15" value="15.26248521517334" />
-      <entry key="M30" value="35.04862398712052" />
-      <entry key="H1" value="67.4453700698651" />
-      <entry key="H2" value="116.70155953904059" />
-      <entry key="H4" value="189.57210968933734" />
-      <entry key="D1" value="678.5797102695947" />
-      <entry key="W1" value="1299.110109593337" />
+      <entry key="MS100" value="1.0000132835474136" />
+      <entry key="MS500" value="1.1058453624416638" />
+      <entry key="S2" value="1.624178483064588" />
+      <entry key="S5" value="2.2589933211173694" />
+      <entry key="S10" value="2.8492573023916474" />
+      <entry key="S30" value="3.5253392037865936" />
+      <entry key="S60" value="3.7488072027980923" />
+      <entry key="M2" value="3.8859742962668937" />
+      <entry key="M5" value="5.674695762688783" />
+      <entry key="M10" value="15.895096132648549" />
+      <entry key="M15" value="30.152719690065222" />
+      <entry key="M30" value="76.61499186619088" />
+      <entry key="H1" value="149.2680475716855" />
+      <entry key="H2" value="224.3963152131965" />
+      <entry key="H4" value="291.2758028338433" />
+      <entry key="D1" value="745.932625999184" />
+      <entry key="W1" value="1829.0093752186847" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.8453781146550034E-258" />
-      <entry key="S5" value="1.5225751659539187E-103" />
-      <entry key="S10" value="6.44449320884941E-52" />
-      <entry key="S30" value="2.1447214297913786E-17" />
-      <entry key="S60" value="1.046086738707889E-8" />
-      <entry key="M2" value="2.520402288433293E-4" />
-      <entry key="M5" value="0.11420320859275626" />
-      <entry key="M10" value="0.9036298365163135" />
-      <entry key="M15" value="1.865761061629905" />
-      <entry key="M30" value="4.272546801947726" />
-      <entry key="H1" value="7.6455345847649605" />
-      <entry key="H2" value="13.181891387721528" />
-      <entry key="H4" value="21.90923785740884" />
-      <entry key="D1" value="55.44844198948507" />
-      <entry key="W1" value="78.11499641872044" />
+      <entry key="S2" value="1.5506615090029066E-158" />
+      <entry key="S5" value="1.2107863358015991E-63" />
+      <entry key="S10" value="5.773899007108532E-32" />
+      <entry key="S30" value="8.810374663447515E-11" />
+      <entry key="S60" value="2.1290285055714298E-5" />
+      <entry key="M2" value="0.01368180315050802" />
+      <entry key="M5" value="1.0545608095740302" />
+      <entry key="M10" value="6.096350840492088" />
+      <entry key="M15" value="11.9545243215003" />
+      <entry key="M30" value="25.970935070236322" />
+      <entry key="H1" value="41.72152081827931" />
+      <entry key="H2" value="55.194569920067266" />
+      <entry key="H4" value="65.4614329141688" />
+      <entry key="D1" value="107.53436308297123" />
+      <entry key="W1" value="173.54551570898582" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.003472041723306915" />
-      <entry key="MS500" value="0.32219365762125385" />
-      <entry key="S2" value="0.753406298801007" />
-      <entry key="S5" value="0.8929182485225979" />
-      <entry key="S10" value="0.9449435859854278" />
-      <entry key="S30" value="0.9869228416227733" />
-      <entry key="S60" value="1.0939438501655436" />
-      <entry key="M2" value="1.4482131740347783" />
-      <entry key="M5" value="2.8618303841980497" />
-      <entry key="M10" value="9.151756881380399" />
-      <entry key="M15" value="17.115348766505512" />
-      <entry key="M30" value="39.30680702761569" />
-      <entry key="H1" value="75.07749966630844" />
-      <entry key="H2" value="129.87185390255047" />
-      <entry key="H4" value="211.4720499625549" />
-      <entry key="D1" value="734.0239767088824" />
-      <entry key="W1" value="1377.2242224749318" />
+      <entry key="MS100" value="1.569376185057712E-5" />
+      <entry key="MS500" value="0.15016547436326813" />
+      <entry key="S2" value="1.052450358464982" />
+      <entry key="S5" value="1.888762632889138" />
+      <entry key="S10" value="2.596894251992925" />
+      <entry key="S30" value="3.4151218325019266" />
+      <entry key="S60" value="3.6893719326091925" />
+      <entry key="M2" value="3.8684021992821465" />
+      <entry key="M5" value="6.704254365634927" />
+      <entry key="M10" value="21.946438598220368" />
+      <entry key="M15" value="42.05035016068355" />
+      <entry key="M30" value="102.52091016714931" />
+      <entry key="H1" value="190.93252204738906" />
+      <entry key="H2" value="279.5504913197834" />
+      <entry key="H4" value="356.7119313737758" />
+      <entry key="D1" value="853.4584169911268" />
+      <entry key="W1" value="2002.5527950451287" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -146,7 +166,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "#8 on dev",
     "last_opened_file_path": "C:/Users/Oleksandr/PycharmProjects/DocuFlow AI/src/docuflow/api",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -167,13 +187,14 @@
       <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\domain" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\api" />
       <recent name="C:\Users\Oleksandr\PycharmProjects\DocuFlow AI\src\docuflow\core" />
     </key>
   </component>
-  <component name="RunManager" selected="Python tests.Python tests for tests.test_security.test_bad_token_rejected">
+  <component name="RunManager" selected="FastAPI.DocuFlow AI">
     <configuration name="DocuFlow AI" type="Python.FastAPI">
       <option name="additionalOptions" value="--reload --app-dir src" />
-      <option name="file" value="$PROJECT_DIR$/main.py" />
+      <option name="file" value="$PROJECT_DIR$/src/docuflow/main.py" />
       <module name="docuflow-ai" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -299,7 +320,8 @@
       <workItem from="1795124761266" duration="6764000" />
       <workItem from="1795288050525" duration="3079000" />
       <workItem from="1795468186122" duration="20932000" />
-      <workItem from="1795638292835" duration="14971000" />
+      <workItem from="1795638292835" duration="21582000" />
+      <workItem from="1795856484343" duration="22458000" />
     </task>
     <task id="LOCAL-00001" summary="initialize FastAPI project structure with basic endpoints and configuration files">
       <option name="closed" value="true" />
@@ -413,7 +435,39 @@
       <option name="project" value="LOCAL" />
       <updated>1795696466990</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="feat: implement AuthService for user registration and login with email and password validation">
+      <option name="closed" value="true" />
+      <created>1795704442418</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1795704442418</updated>
+    </task>
+    <task id="LOCAL-00016" summary="feat: add Pydantic schemas for user registration and token response">
+      <option name="closed" value="true" />
+      <created>1795780172748</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1795780172748</updated>
+    </task>
+    <task id="LOCAL-00017" summary="feat: add dependency injection for AuthService and UserRepository">
+      <option name="closed" value="true" />
+      <created>1795784003229</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1795784003229</updated>
+    </task>
+    <task id="LOCAL-00018" summary="feat: add authentication routes for user registration and login">
+      <option name="closed" value="true" />
+      <created>1795860006413</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1795860006414</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -447,9 +501,14 @@
     <MESSAGE value="feat: implement security module with password hashing and JWT token management" />
     <MESSAGE value="feat: add unit tests for security module functions including password hashing and JWT token management" />
     <MESSAGE value="feat: add user repository and domain error classes for user management" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add user repository and domain error classes for user management" />
+    <MESSAGE value="feat: implement AuthService for user registration and login with email and password validation" />
+    <MESSAGE value="feat: add Pydantic schemas for user registration and token response" />
+    <MESSAGE value="feat: add dependency injection for AuthService and UserRepository" />
+    <MESSAGE value="feat: add authentication routes for user registration and login" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add authentication routes for user registration and login" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/DocuFlow_AI$.coverage" NAME=" Coverage Results" MODIFIED="1795681605585" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/DocuFlow_AI$DocuFlow_AI.coverage" NAME="DocuFlow AI Coverage Results" MODIFIED="1795949436315" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="" />
   </component>
 </project>

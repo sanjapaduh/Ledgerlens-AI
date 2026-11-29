@@ -10,3 +10,7 @@ class EmailAlreadyExistsError(DomainError):
 class InvalidCredentialsError(DomainError):
     """Raised when provided credentials are invalid."""
     pass
+
+class OranizationNotFoundError(DomainError):
+    """Raised when an organization is not found."""
+    pass

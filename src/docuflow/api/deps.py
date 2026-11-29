@@ -1,0 +1,58 @@
+import uuid
+from typing import Annotated
+
+import jwt
+from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.ext.asyncio import AsyncSession
+from starlette import status
+
+from docuflow.core.db import get_session
+from docuflow.core.security import decode_access_token
+from docuflow.domain.exceptions import InvalidCredentialsError, OranizationNotFoundError
+from docuflow.domain.models import User, Membership
+from docuflow.repositories.organizations import OrganizationRepository
+from docuflow.repositories.users import UserRepository
+from docuflow.services.auth import AuthService
+from docuflow.services.organizations import OrganizationService
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+
+async def get_current_user(
+        token: Annotated[str, Depends(oauth2_scheme)],
+        session: AsyncSession = Depends(get_session)
+        )->User:
+    credentials_exception = HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid token", headers={"WWW-Authenticate": "Bearer"})
+    try:
+        user_id = decode_access_token(token)
+    except (jwt.InvalidTokenError, ValueError):
+        raise credentials_exception
+    user = await UserRepository(session).get_user_by_id(user_id)
+    if user is None or not user.is_active:
+        raise credentials_exception
+    return user
+
+
+async def get_membership(
+        user: CurrentUser,
+        org_id: uuid.UUID,
+        service: Annotated[OrganizationService, Depends(get_organization_service)]
+    )-> Membership | None:
+    try:
+        membership = await service.get_membership(user.id, org_id)
+    except OranizationNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Organization not found")
+    return membership
+
+
+def get_organization_service(session: AsyncSession = Depends(get_session)) -> OrganizationService:
+    return OrganizationService(session, OrganizationRepository(session))
+
+
+def get_auth_service(session: AsyncSession = Depends(get_session)) -> AuthService:
+    return AuthService(session, UserRepository(session))
+
+CurrentUser = Annotated[User, Depends(get_current_user)]
+CurrentMembership = Annotated[Membership, Depends(get_membership)]
+

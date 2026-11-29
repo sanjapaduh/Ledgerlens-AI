@@ -21,7 +21,7 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    memberships: Mapped[list["Memberships"]] = relationship(back_populates="user")
+    memberships: Mapped[list["Membership"]] = relationship(back_populates="user")
     #one to many relationship with Memberships
     #back_populates="user" allows us to access the user from a membership object
     # returns a list of Memberships objects associated with the user
@@ -34,9 +34,9 @@ class Organization(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )#created_at column is automatically set to the current timestamp when a new organization is created
-    memberships: Mapped[list["Memberships"]] = relationship(back_populates="organization")
+    memberships: Mapped[list["Membership"]] = relationship(back_populates="organization")
 
-class Memberships(Base):
+class Membership(Base):
     #--- Table to many to many relationship between users and organizations ---
 
     __tablename__ = "memberships"
