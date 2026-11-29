@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from docuflow.core.security import create_access_token, hash_password, verify_password
-from docuflow.domain.exeptions import EmailAlreadyExistsError, InvalidCredentialsError
+from docuflow.domain.exceptions import EmailAlreadyExistsError, InvalidCredentialsError
 from docuflow.domain.models import User
 from docuflow.repositories.users import UserRepository
 

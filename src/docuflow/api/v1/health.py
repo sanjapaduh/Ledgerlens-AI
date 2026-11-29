@@ -5,7 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from docuflow.core.db import get_session
 
 router = APIRouter(
-    tags=["health"],
+    prefix="/health",
+    tags=["health"]
 )
 
 @router.get("/health")

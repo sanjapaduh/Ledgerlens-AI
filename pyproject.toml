@@ -21,6 +21,7 @@ dependencies = [
     "python-multipart>=0.0.17",
     "structlog>=24.4.0",
     "bcrypt>=5.0.0",
+    "starlette>=1.10.0",
 ]
 
 [dependency-groups]

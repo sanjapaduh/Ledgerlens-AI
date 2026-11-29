@@ -1,10 +1,10 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.sql.functions import user
+from fastapi.security import OAuth2PasswordRequestForm
 from starlette import status
 
-from docuflow.api.v1.deps import get_auth_service
+from docuflow.api.deps import get_auth_service, CurrentUser
 from docuflow.api.v1.schemas import UserOut, TokenOut, RegistrationRequest
 from docuflow.domain.exceptions import EmailAlreadyExistsError, InvalidCredentialsError
 from docuflow.services.auth import AuthService
@@ -26,11 +26,21 @@ async def register(
 
 @router.post("/login", response_model=TokenOut)
 async def login(
-        body: RegistrationRequest,
-        service: Annotated[AuthService, Depends(get_auth_service)]
-    )-> TokenOut:
+    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
+    service: Annotated[AuthService, Depends(get_auth_service)],
+) -> TokenOut:
     try:
-        token = await service.login_user(body.email, body.password)
+        token = await service.login_user(form_data.username, form_data.password)
     except InvalidCredentialsError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid credentials", headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return TokenOut(access_token=token, token_type="bearer")
+
+@router.get("/me", response_model=UserOut)
+async def get_current_user(
+        current_user: CurrentUser
+    )-> UserOut:
+    return UserOut.model_validate(current_user)
