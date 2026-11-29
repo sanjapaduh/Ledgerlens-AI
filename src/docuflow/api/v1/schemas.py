@@ -17,3 +17,14 @@ class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"
 
+
+class OrganizationCreate(BaseModel):
+    name: str=Field(min_length=1, max_length=255)
+
+
+class OrganizationOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    name: str
+    id: uuid.UUID
+
