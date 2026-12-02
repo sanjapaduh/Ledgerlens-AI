@@ -14,7 +14,7 @@ from docuflow.main import create_app
 
 TEST_DATABASE_URL = os.environ.get(
     "TEST_DATABASE_URL",
-    "postgresql+asyncpg://docuflow:docuflow@localhost:5432/docuflow_test",
+    "postgresql+asyncpg://docuflow:docuflow_secret@localhost:5432/docuflow_test",
 )
 
 
