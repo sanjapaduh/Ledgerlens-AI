@@ -34,7 +34,8 @@ async def list_organization(
 @router.get("/{org_id}", response_model=OrganizationOut)
 async def get_organization(
         membership: CurrentMembership
-    , org_id: str):
-    return await membership.organization
+       , org_id: str
+):
+    return membership.organization
 
 
