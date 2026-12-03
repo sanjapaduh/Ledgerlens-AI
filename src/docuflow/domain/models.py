@@ -1,11 +1,18 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, func
+from enum import StrEnum
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, BigInteger, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from docuflow.core.db import Base
 
+
+class DocumentStatus(StrEnum):
+    UPLOADED = "uploaded"
+    PROCESSING = "processing"
+    PROCESSED = "processed"
+    FAILED = "failed"
 
 class User(Base):
     __tablename__ = "users"
@@ -58,4 +65,28 @@ class Membership(Base):
 
     user: Mapped["User"] = relationship(back_populates="memberships")
     organization: Mapped["Organization"] = relationship(back_populates="memberships")
+
+class Documents(Base):
+    __tablename__ = "documents"
+
+    id : Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.UUID)
+    organization_id : Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("organizations.id", ondelete="CASCADE"),
+        index=True
+    )
+    upload_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    filename : Mapped[str] = mapped_column(String(255))
+    content_type : Mapped[str] = mapped_column(String(100))
+    size_bytes : Mapped[int] = mapped_column(BigInteger)
+    storage_key : Mapped[str] = mapped_column(String(512), unique=True)
+    status : Mapped[str] = mapped_column(String(20), default=DocumentStatus.UPLOADED.value)
+    created_at : Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+
+
 
