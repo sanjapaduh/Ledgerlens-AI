@@ -11,6 +11,14 @@ class Settings(BaseSettings):
     secret_key: str
     access_token_expire_minutes: int = 30
 
+    #s3 simple storage services
+    s3_endpoint : str = "http://localhost:9000"
+    s3_access_key: str = "minioadmin"
+    s3_secret_key: str = "minioadmin"
+    s3_bucket: str = "docuflow"
+    s3_region: str = "us-east-1"
+    max_uploaded_bytes : int = 20 * 1024 * 1024
+
 @lru_cache()
 def get_settings() -> Settings:
     return Settings()
