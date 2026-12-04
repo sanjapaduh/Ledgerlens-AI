@@ -66,7 +66,7 @@ class Membership(Base):
     user: Mapped["User"] = relationship(back_populates="memberships")
     organization: Mapped["Organization"] = relationship(back_populates="memberships")
 
-class Documents(Base):
+class Document(Base):
     __tablename__ = "documents"
 
     id : Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.UUID)
