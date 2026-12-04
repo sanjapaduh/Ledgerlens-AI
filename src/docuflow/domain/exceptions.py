@@ -14,3 +14,20 @@ class InvalidCredentialsError(DomainError):
 class OranizationNotFoundError(DomainError):
     """Raised when an organization is not found."""
     pass
+
+class DocumentNotFound(DomainError):
+    """Raised when a document is not found."""
+    pass
+
+class EmptyFile(DomainError):
+    """Raised when an empty file is uploaded."""
+    pass
+
+class FileTooLarge(DomainError):
+    """Raised when a file is too large."""
+    pass
+
+class UnsupportedFileType(DomainError):
+    """Raised when a file type is not supported."""
+    pass
+

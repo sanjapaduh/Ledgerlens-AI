@@ -8,6 +8,7 @@ from docuflow.api.deps import (
     get_organization_service,
 )
 from docuflow.api.v1.schemas import OrganizationCreate, OrganizationOut
+from docuflow.domain.models import Organization
 from docuflow.services.organizations import OrganizationService
 
 router = APIRouter(prefix="/organizations", tags=["organizations"])
@@ -20,7 +21,7 @@ async def create_organizations(
         body: OrganizationCreate,
         user: CurrentUser,
         service: OrgService
-):
+)-> Organization:
     return await service.create(user, body.name)
 
 
@@ -28,14 +29,14 @@ async def create_organizations(
 async def list_organization(
         user: CurrentUser,
         service: OrgService
-):
+)-> list[Organization]:
     return await service.list_for_user(user)
 
 @router.get("/{org_id}", response_model=OrganizationOut)
 async def get_organization(
         membership: CurrentMembership
        , org_id: str
-):
+)-> Organization:
     return membership.organization
 
 

@@ -28,3 +28,14 @@ class OrganizationOut(BaseModel):
     name: str
     id: uuid.UUID
 
+
+class DocumentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    filename: str
+    content_type: str
+    size_bytes: int
+    status: str
+    created_at: str
+
