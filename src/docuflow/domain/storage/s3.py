@@ -1,7 +1,12 @@
-from functools import lru_cache
+from __future__ import annotations
 
+from functools import lru_cache
+from typing import TYPE_CHECKING, AsyncContextManager
 import aioboto3
 from botocore.exceptions import ClientError
+
+if TYPE_CHECKING:
+    from types_aiobotocore_s3 import S3Client
 
 from docuflow.core.config import get_settings
 
@@ -22,7 +27,7 @@ class S3Storage:
         self._region = region
         self._bucket = bucket
 
-    def _client(self):
+    def _client(self)->AsyncContextManager[S3Client]:
         return self._session.client(
             "s3",
             endpoint_url=self._endpoint_url,
@@ -31,14 +36,13 @@ class S3Storage:
             region_name=self._region
         )
 
-    async def ensure_bucet(self):
+    async def ensure_bucet(self)-> None:
         async with self._client() as s3:
             try:
                 await s3.head_bucket(Bucket=self._bucket)
             except ClientError:
                 await s3.create_bucket(
                     Bucket=self._bucket,
-                    CreateBucketConfiguration={"LocationConstraint": self._region}
                 )
 
 
@@ -61,7 +65,7 @@ class S3Storage:
 def get_s3_storage() -> S3Storage:
     s = get_settings()
     return S3Storage(
-        endpoint_url=s.s3_endpoint_url,
+        endpoint_url=s.s3_endpoint,
         access_key=s.s3_access_key,
         secret_key=s.s3_secret_key,
         bucket=s.s3_bucket,
