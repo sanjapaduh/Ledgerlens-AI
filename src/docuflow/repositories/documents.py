@@ -1,12 +1,13 @@
 import uuid
 
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from docuflow.domain.models import Document
 
 
 class DocumentsRepository:
-    def __init__(self, session):
+    def __init__(self, session: AsyncSession):
         self.session = session
 
     async def add(self, document: Document)-> Document:

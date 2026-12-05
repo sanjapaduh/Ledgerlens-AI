@@ -26,7 +26,7 @@ class DocumentService:
                      user_id: uuid.UUID,
                      filename: str,
                      data:bytes
-                     )-> None:
+                     )-> Document:
         if not data:
             raise EmptyFile
         if len(data) > self.max_upload_bytes:
@@ -55,7 +55,7 @@ class DocumentService:
             await self.storage.delete(key)
             #delete the file from storage if the database operation fails
             raise DocumentNotFound
-
+        return document
 
     async def get(self, organization_id: uuid.UUID, document_id: uuid.UUID)-> Document:
         document = await self.document_repo.get(document_id, organization_id)
@@ -67,9 +67,9 @@ class DocumentService:
     async def list(self,
                    organization_id: uuid.UUID,
                    *,
-                   limits: int, offsets: int
+                   limit: int, offset: int
                    )-> list[Document]:
         return await self.document_repo.list_for_organization(
-            organization_id, limit=limits, offset=offsets
+            organization_id, limit=limit, offset=offset
         )
 

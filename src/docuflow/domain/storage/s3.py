@@ -45,6 +45,10 @@ class S3Storage:
                     Bucket=self._bucket,
                 )
 
+    async def delete(self, key: str) -> None:
+        async with self._client() as s3:
+            await s3.delete_object(Bucket=self._bucket, Key=key)
+
 
     async def put(self, key: str, data: bytes, content_type: str) -> None:
         async with self._client() as s3:
@@ -60,6 +64,8 @@ class S3Storage:
             response = await s3.get_object(Bucket=self._bucket, Key=key)
             async with response["Body"] as stream:
                 return await stream.read()
+
+
 
 @lru_cache
 def get_s3_storage() -> S3Storage:

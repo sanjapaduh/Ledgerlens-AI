@@ -7,13 +7,18 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 
+from docuflow.core.config import get_settings
 from docuflow.core.db import get_session
 from docuflow.core.security import decode_access_token
-from docuflow.domain.exceptions import InvalidCredentialsError, OranizationNotFoundError
+from docuflow.domain.exceptions import OranizationNotFoundError
+from docuflow.domain.interfaces import StorageProtocol
 from docuflow.domain.models import User, Membership
+from docuflow.domain.storage.s3 import get_s3_storage
+from docuflow.repositories.documents import DocumentsRepository
 from docuflow.repositories.organizations import OrganizationRepository
 from docuflow.repositories.users import UserRepository
 from docuflow.services.auth import AuthService
+from docuflow.services.documents import DocumentService
 from docuflow.services.organizations import OrganizationService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -52,6 +57,14 @@ def get_organization_service(session: AsyncSession = Depends(get_session)) -> Or
 
 def get_auth_service(session: AsyncSession = Depends(get_session)) -> AuthService:
     return AuthService(session, UserRepository(session))
+
+
+def get_document_service(session: AsyncSession = Depends(get_session)) -> DocumentService:
+    return DocumentService(session, get_s3_storage(), DocumentsRepository(session), get_settings().max_uploaded_bytes)  # 10 MB
+
+def get_storage() -> StorageProtocol:
+    return get_s3_storage()
+
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
 CurrentMembership = Annotated[Membership, Depends(get_membership)]
