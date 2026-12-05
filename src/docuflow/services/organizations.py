@@ -7,7 +7,7 @@ from docuflow.repositories.organizations import OrganizationRepository
 
 
 class OrganizationService:
-    def __init__(self, session: AsyncSession, org: OrganizationRepository):
+    def __init__(self, session: AsyncSession, org: OrganizationRepository)-> None:
         self.session = session
         self.org = org
 
