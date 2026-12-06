@@ -1,5 +1,8 @@
 import os
 
+from docuflow.api.deps import get_storage
+from docuflow.domain.storage.memory import InMemoryStorage
+
 os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://u:p@localhost:5432/test")
 os.environ.setdefault("SECRET_KEY", "test-secret")
 
@@ -9,7 +12,6 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
 from docuflow.core.db import Base, get_session
-from docuflow.domain import models
 from docuflow.main import create_app
 
 TEST_DATABASE_URL = os.environ.get(
@@ -29,7 +31,7 @@ async def engine():
 
 
 @pytest.fixture
-async def client(engine):
+async def client(engine, storage):
     app = create_app()
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
 
@@ -38,6 +40,7 @@ async def client(engine):
             yield session
 
     app.dependency_overrides[get_session] = override_get_session
+    app.dependency_overrides[get_storage] = storage
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
     ) as c:
@@ -57,3 +60,15 @@ def make_user(client):
         return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
     return _make
+
+@pytest.fixture
+def storage():
+    return InMemoryStorage()
+
+@pytest.fixture
+def make_org(client):
+    async def _make(headers: dict[str, str], name="TestUser") -> str:
+        r = await client.post("/organizations", json={"name": name}, headers=headers)
+        return r.json()["id"]
+    return _make
+
