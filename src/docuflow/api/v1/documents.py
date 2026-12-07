@@ -9,17 +9,6 @@ from docuflow.api.v1.schemas import DocumentOut
 from docuflow.domain.exceptions import EmptyFile, FileTooLarge, UnsupportedFileType, DocumentNotFound
 from docuflow.services.documents import DocumentService
 
-
-from typing import Annotated
-
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
-from starlette import status
-
-from docuflow.api.deps import CurrentMembership, get_document_service
-from docuflow.api.v1.schemas import DocumentOut
-from docuflow.domain.exceptions import EmptyFile, FileTooLarge, UnsupportedFileType
-from docuflow.services.documents import DocumentService
-
 router = APIRouter(
     prefix="/documents", tags=["documents"]
 )

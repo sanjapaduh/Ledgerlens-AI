@@ -1,3 +1,4 @@
+from datetime import datetime
 import uuid
 
 from pydantic import EmailStr, BaseModel, ConfigDict, Field
@@ -37,5 +38,5 @@ class DocumentOut(BaseModel):
     content_type: str
     size_bytes: int
     status: str
-    created_at: str
+    created_at: datetime
 
