@@ -38,15 +38,13 @@ async def get_current_user(
         raise credentials_exception
     return user
 
-
 async def get_membership(
         user: CurrentUser,
         org_id: uuid.UUID,
-        service: Annotated[OrganizationService, Depends(get_organization_service)]
-    )-> Membership | None:
-    try:
-        membership = await service.get_membership(user.id, org_id)
-    except OranizationNotFoundError:
+        service: Annotated[OrganizationService, Depends(get_organization_service)],
+) -> Membership:
+    membership = await service.get_membership(user.id, org_id)
+    if membership is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Organization not found")
     return membership
 
