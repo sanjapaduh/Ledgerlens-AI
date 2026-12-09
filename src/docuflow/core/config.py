@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     database_url: str
     secret_key: str
     access_token_expire_minutes: int = 30
+    redis_url: str = "redis://localhost:6379/0"
 
     #s3 simple storage services
     s3_endpoint : str = "http://localhost:9000"

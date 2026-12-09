@@ -14,7 +14,7 @@ dependencies = [
     "alembic>=1.14.0",
     "pgvector>=0.3.6",
     "redis>=5.2.0",
-    "celery>=5.4.0",
+    "celery[redis]>=5.4.0",
     "aioboto3>=13.2.0",
     "pyjwt[crypto]>=2.9.0",
     "pwdlib[argon2]>=0.2.1",
@@ -71,3 +71,8 @@ testpaths = ["tests"]
 [tool.alembic]
 script_location = "alembic"
 prepend_sys_path = [".", "src"]
+
+
+[[tool.mypy.overrides]]
+module = ["aioboto3.*", "aiobotocore.*", "botocore.*", "celery.*", "kombu.*"]
+ignore_missing_imports = true
