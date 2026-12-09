@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 
 from enum import StrEnum
-from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, BigInteger, func
+from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, BigInteger, func, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from docuflow.core.db import Base
@@ -13,6 +13,7 @@ class DocumentStatus(StrEnum):
     PROCESSING = "processing"
     PROCESSED = "processed"
     FAILED = "failed"
+    DONE = "done"
 
 class User(Base):
     __tablename__ = "users"
@@ -82,10 +83,10 @@ class Document(Base):
     size_bytes : Mapped[int] = mapped_column(BigInteger)
     storage_key : Mapped[str] = mapped_column(String(512), unique=True)
     status : Mapped[str] = mapped_column(String(20), default=DocumentStatus.UPLOADED.value)
+    error: Mapped[str | None] = mapped_column(Text)
     created_at : Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
-
 
 
 
