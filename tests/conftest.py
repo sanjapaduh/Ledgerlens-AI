@@ -1,6 +1,6 @@
 import os
 
-from docuflow.api.deps import get_storage
+from docuflow.api.deps import get_storage, get_task_queue
 from docuflow.domain.storage.memory import InMemoryStorage
 
 os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://u:p@localhost:5432/test")
@@ -31,7 +31,13 @@ async def engine():
 
 
 @pytest.fixture
-async def client(engine, storage):
+def enqueued() -> list[str]:
+    """Document ids the API queued for processing (no Redis in tests)."""
+    return []
+
+
+@pytest.fixture
+async def client(engine, storage, enqueued):
     app = create_app()
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
 
@@ -41,6 +47,7 @@ async def client(engine, storage):
 
     app.dependency_overrides[get_session] = override_get_session
     app.dependency_overrides[get_storage] = storage
+    app.dependency_overrides[get_task_queue] = lambda: enqueued.append
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
     ) as c:
