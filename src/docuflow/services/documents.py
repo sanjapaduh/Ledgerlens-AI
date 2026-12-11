@@ -58,7 +58,7 @@ class DocumentService:
         return document
 
     async def get(self, organization_id: uuid.UUID, document_id: uuid.UUID)-> Document:
-        document = await self.document_repo.get(document_id, organization_id)
+        document = await self.document_repo.get(organization_id, document_id)
         if document is None:
             raise DocumentNotFound
         return document

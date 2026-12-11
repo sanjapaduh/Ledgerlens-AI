@@ -1,9 +1,9 @@
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from docuflow.domain.models import Document
+from docuflow.domain.models import Document, DocumentStatus
 
 
 class DocumentsRepository:
@@ -33,4 +33,32 @@ class DocumentsRepository:
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
 
+    async def get_by_id(self, document_id: uuid.UUID) -> Document | None:
+        """No tenant filter: for internal use by workers only, never call from API routes."""
+        return await self.session.get(Document, document_id)
+
+    async def claim_for_processing(self, document_id: uuid.UUID) -> bool:
+        stmt = (
+            update(Document)
+            .where(
+                Document.id == document_id,
+                Document.status == DocumentStatus.UPLOADED.value,
+            )
+            .values(status=DocumentStatus.PROCESSING.value)
+            .returning(Document.id)
+        )
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none() is not None
+
+    async def set_status(
+        self,
+        document_id: uuid.UUID,
+        status: DocumentStatus,
+        error_message: str | None = None,
+    ) -> None:
+        await self.session.execute(
+            update(Document)
+            .where(Document.id == document_id)
+            .values(status=status.value, error=error_message)
+        )
 
