@@ -9,7 +9,7 @@ from docuflow.domain.storage.s3 import get_s3_storage
 
 @asynccontextmanager
 async def lifespan(app: FastAPI)->AsyncIterator[None]:
-    await get_s3_storage().ensure_bucet()
+    await get_s3_storage().ensure_bucket()
     yield
 
 

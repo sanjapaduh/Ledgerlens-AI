@@ -70,7 +70,7 @@ class Membership(Base):
 class Document(Base):
     __tablename__ = "documents"
 
-    id : Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.UUID)
+    id : Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     organization_id : Mapped[uuid.UUID] = mapped_column(
         ForeignKey("organizations.id", ondelete="CASCADE"),
         index=True
