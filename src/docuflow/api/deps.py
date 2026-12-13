@@ -58,18 +58,21 @@ def get_auth_service(session: AsyncSession = Depends(get_session)) -> AuthServic
     return AuthService(session, UserRepository(session))
 
 
-def get_document_service(session: AsyncSession = Depends(get_session)) -> DocumentService:
-    return DocumentService(session, get_s3_storage(), DocumentsRepository(session), get_settings().max_uploaded_bytes)  # 10 MB
+def get_storage() -> StorageProtocol:
+    return get_s3_storage()
+
+
+def get_document_service(
+    session: AsyncSession = Depends(get_session),
+    storage: StorageProtocol = Depends(get_storage),
+) -> DocumentService:
+    return DocumentService(session, storage, DocumentsRepository(session), get_settings().max_uploaded_bytes)
 
 def get_task_queue() -> Callable[[str], None]:
     """Returns the function that queues a document for processing (overridden in tests)."""
     from docuflow.worker.celery_app import enqueue_document_processing
 
     return enqueue_document_processing
-
-
-def get_storage() -> StorageProtocol:
-    return get_s3_storage()
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]

@@ -45,6 +45,7 @@ class DocumentService:
                 Document(
                     id=document_id,
                     organization_id=organization_id,
+                    upload_by_id=user_id,
                     filename=PurePath(filename).name[:255] or "document.pdf",
                     content_type="application/pdf",
                     size_bytes=len(data),

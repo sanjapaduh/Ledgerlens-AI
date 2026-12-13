@@ -46,7 +46,7 @@ async def client(engine, storage, enqueued):
             yield session
 
     app.dependency_overrides[get_session] = override_get_session
-    app.dependency_overrides[get_storage] = storage
+    app.dependency_overrides[get_storage] = lambda: storage
     app.dependency_overrides[get_task_queue] = lambda: enqueued.append
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"

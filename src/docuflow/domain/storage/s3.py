@@ -36,7 +36,7 @@ class S3Storage:
             region_name=self._region
         )
 
-    async def ensure_bucet(self)-> None:
+    async def ensure_bucket(self)-> None:
         async with self._client() as s3:
             try:
                 await s3.head_bucket(Bucket=self._bucket)

@@ -16,7 +16,8 @@ async def test_upload_and_list(client, make_user, make_org, storage):
         files=pdf_file()
     )
     assert r.status_code == 201, r.text
-    assert storage.files == {}
+    doc = r.json()
+    assert list(storage.files.values()) == [PDF]
 
     r = await client.get(
         f"/documents",
@@ -24,6 +25,7 @@ async def test_upload_and_list(client, make_user, make_org, storage):
         headers=user
     )
     assert r.status_code == 200, r.text
+    assert [d["id"] for d in r.json()] == [doc["id"]]
 
 
 
