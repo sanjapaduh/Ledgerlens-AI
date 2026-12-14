@@ -31,3 +31,12 @@ class UnsupportedFileType(DomainError):
     """Raised when a file type is not supported."""
     pass
 
+class InvalidPdf(DomainError):
+    """Raised when a PDF file is invalid or corrupted."""
+    pass
+
+
+class NoTextInDocument(DomainError):
+    """Raised when a document has no text content."""
+    pass
+
