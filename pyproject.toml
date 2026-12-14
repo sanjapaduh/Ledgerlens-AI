@@ -23,6 +23,7 @@ dependencies = [
     "bcrypt>=5.0.0",
     "starlette>=1.10.0",
     "celery-types>=0.26.0",
+    "pymupdf>=2.2",
 ]
 
 [dependency-groups]
@@ -75,5 +76,5 @@ prepend_sys_path = [".", "src"]
 
 
 [[tool.mypy.overrides]]
-module = ["aioboto3.*", "aiobotocore.*", "botocore.*", "celery.*", "kombu.*"]
+module = ["aioboto3.*", "aiobotocore.*", "botocore.*", "celery.*", "kombu.*", "pymupdf.*"]
 ignore_missing_imports = true
