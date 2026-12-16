@@ -6,8 +6,12 @@ from sqlalchemy.pool import NullPool
 
 from docuflow.core.config import get_settings
 from docuflow.repositories.documents import DocumentsRepository
-from docuflow.services.DocumentProcessingService import DocumentProcessingService
+from docuflow.services.processing import DocumentProcessor
 from docuflow.worker.celery_app import PROCESS_DOCUMENT_TASK, celery_app
+from docuflow.infrastructure.llm.stub import StubInvoiceExtractor
+from docuflow.infrastructure.pdf import extract_pages, format_pages
+from docuflow.domain.storage.s3 import get_s3_storage
+
 
 
 async def _process(document_id: uuid.UUID) -> None:
@@ -17,8 +21,15 @@ async def _process(document_id: uuid.UUID) -> None:
     try:
         session_factory = async_sessionmaker(engine, expire_on_commit=False)
         async with session_factory() as session:
-            service = DocumentProcessingService(session, DocumentsRepository(session))
-            await service.process(document_id)
+            processor = DocumentProcessor(
+                session,
+                DocumentsRepository(session),
+                storage=get_s3_storage(),
+                extractor=StubInvoiceExtractor(),
+                parse_pdf=extract_pages,
+                format_pages=format_pages,
+            )
+            await processor.process(document_id)
     finally:
         await engine.dispose()
 
