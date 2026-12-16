@@ -106,6 +106,6 @@ class DocumentPage(Base):
         ForeignKey("documents.id", ondelete="CASCADE"), index=True
     )
     page_number: Mapped[int] = mapped_column()
-    text_: Mapped[str] = mapped_column(Text)
+    text: Mapped[str] = mapped_column(Text)
 
 

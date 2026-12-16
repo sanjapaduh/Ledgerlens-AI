@@ -1,9 +1,10 @@
 import uuid
+from typing import Any
 
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from docuflow.domain.models import Document, DocumentStatus
+from docuflow.domain.models import Document, DocumentStatus, DocumentPage
 
 
 class DocumentsRepository:
@@ -62,3 +63,32 @@ class DocumentsRepository:
             .values(status=status.value, error=error_message)
         )
 
+
+    async def add_pages(self, document_id: uuid.UUID, pages: list[str]) -> None:
+        self.session.add_all(
+            DocumentPage(document_id=document_id, page_number=n, text=text)
+            for n, text in enumerate(pages, start=1)
+        )
+        await self.session.flush()
+
+
+    async def save_extraction(self,
+                              document_id: uuid.UUID,
+                              *,
+                              page_count: int,
+                              extracted_data: dict[str, Any],
+                              anomalies: list[dict[str, Any]]
+                              ) -> None:
+        stmt = (update(Document).
+                where(Document.id == document_id).
+                values(page_count=page_count, extracted_data=extracted_data, anomalies=anomalies))
+        await self.session.execute(stmt)
+
+    async def list_pages(self, document_id: uuid.UUID) -> list[DocumentPage]:
+        stmt = (
+            select(DocumentPage)
+            .where(DocumentPage.document_id == document_id)
+            .order_by(DocumentPage.page_number)
+        )
+        result = await self.session.execute(stmt)
+        return list(result.scalars().all())
