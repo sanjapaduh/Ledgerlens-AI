@@ -1,5 +1,6 @@
 from datetime import datetime
 import uuid
+from typing import Any
 
 from pydantic import EmailStr, BaseModel, ConfigDict, Field
 
@@ -40,3 +41,13 @@ class DocumentOut(BaseModel):
     status: str
     created_at: datetime
 
+    page_count: int | None
+    extracted_data: dict[str, Any] | None
+    anomalies: list[dict[str, Any]] | None
+
+
+class DocumentPageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    page_number: int
+    text: str
