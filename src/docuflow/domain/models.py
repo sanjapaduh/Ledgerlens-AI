@@ -91,8 +91,8 @@ class Document(Base):
         DateTime(timezone=True), server_default=func.now()
     )
     page_count: Mapped[int | None] = mapped_column()
-    extracted_text: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    anomalies: Mapped[list[str]] = mapped_column(JSONB)
+    extracted_data: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    anomalies: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
 
 
 class DocumentPage(Base):

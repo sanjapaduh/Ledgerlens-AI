@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from docuflow.domain.exceptions import EmptyFile, FileTooLarge, UnsupportedFileType, DocumentNotFound
 from docuflow.domain.interfaces import StorageProtocol
-from docuflow.domain.models import Document
+from docuflow.domain.models import Document, DocumentPage
 from docuflow.repositories.documents import DocumentsRepository
 
 
@@ -73,4 +73,11 @@ class DocumentService:
         return await self.document_repo.list_for_organization(
             organization_id, limit=limit, offset=offset
         )
+
+    async def list_pages(self,
+                         organization_id: uuid.UUID,
+                         document_id: uuid.UUID,
+                         )->list[DocumentPage]:
+        await self.get(organization_id, document_id)  # raises DocumentNotFound for foreign/missing docs
+        return await self.document_repo.list_pages(document_id)
 

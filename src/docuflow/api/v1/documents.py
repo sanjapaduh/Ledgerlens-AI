@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, Query
 from starlette import status
 
 from docuflow.api.deps import CurrentMembership, TaskQueue, get_document_service
-from docuflow.api.v1.schemas import DocumentOut
+from docuflow.api.v1.schemas import DocumentOut, DocumentPageOut
 from docuflow.domain.exceptions import EmptyFile, FileTooLarge, UnsupportedFileType, DocumentNotFound
 from docuflow.services.documents import DocumentService
 
@@ -59,3 +59,15 @@ async def list_documents(membership: CurrentMembership,
         membership.organization_id, limit=limit, offset=offset
     )
     return [DocumentOut.model_validate(doc) for doc in documents]
+
+
+@router.get("/{document_id}/pages", response_model=list[DocumentPageOut])
+async def list_document_pages(membership: CurrentMembership,
+                              document_id: uuid.UUID,
+                              service: Annotated[DocumentService, Depends(get_document_service)]
+                              )->list[DocumentPageOut]:
+    try:
+        pages = await service.list_pages(membership.organization.id, document_id)
+        return [DocumentPageOut.model_validate(page) for page in pages]
+    except DocumentNotFound:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
