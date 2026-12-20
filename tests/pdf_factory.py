@@ -10,4 +10,4 @@ def make_pdf(*pages: str) -> bytes:
             page.insert_text((72, 72), page_text)
     data = doc.tobytes()
     doc.close()
-    return doc.write()
+    return data

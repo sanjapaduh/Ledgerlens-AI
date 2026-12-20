@@ -78,3 +78,8 @@ prepend_sys_path = [".", "src"]
 [[tool.mypy.overrides]]
 module = ["aioboto3.*", "aiobotocore.*", "botocore.*", "celery.*", "kombu.*", "pymupdf.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# pymupdf ships partial type hints: its Document/Page methods are untyped
+module = ["docuflow.infrastructure.pdf"]
+disallow_untyped_calls = false

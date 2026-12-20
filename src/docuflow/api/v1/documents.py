@@ -55,7 +55,7 @@ async def list_documents(membership: CurrentMembership,
                          limit: Annotated[int, Query(gt=0, le=100)] = 50,
                             offset: Annotated[int, Query(ge=0)] = 0
                             )-> list[DocumentOut]:
-    documents = await service.list(
+    documents = await service.list_documents(
         membership.organization_id, limit=limit, offset=offset
     )
     return [DocumentOut.model_validate(doc) for doc in documents]
