@@ -65,7 +65,7 @@ class DocumentService:
         return document
 
 
-    async def list(self,
+    async def list_documents(self,
                    organization_id: uuid.UUID,
                    *,
                    limit: int, offset: int
